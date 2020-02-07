@@ -2,7 +2,7 @@
 * [快速上手](#快速上手)
   * [安装](#安装)
 * [API速查](#API速查)
-  * [createServices](#createServices)
+  * [createServices](#createRequests)
   * [createMethod](#createMethod)
   * [axiosConfig](#axiosConfig)
   * [axios](#axios)
