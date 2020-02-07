@@ -64,7 +64,7 @@ const requests = createRequests({
   delete: '/path:delete',
   put: '/path:put',
   submit: '/path:postJSON',
-})
+});
 ```
 返回值是一个对象，“对象.别名(data?: object, options?: object)”方法可以调用对应的请求，data参数就是需要传递给接口的参数，options参数是axios的配置项，方法返回promise。
 ```js
@@ -82,14 +82,14 @@ createRequests({
   save: (data, options) => {
     return Mock.mock({...});
   },
-} : null)
+} : null);
 ```
 
 ### createMethod
 ```js
 createMethod(name: string, callback: Funtion);
 ```
-当默认5个方法不满足需求时，用于自定义方法配置，name参数是方法名，callback是一个回调，返回axios调用，当方法名重复时，浏览器控制台会有警告。
+当默认5个方法不满足需求时，用于自定义方法配置，name参数是方法名，callback是一个回调，返回axios调用结果，当方法名重复时，浏览器控制台会有警告。
 ```js
 createMethod('xxx', (url, data, options) => {
   return axios({
@@ -98,13 +98,26 @@ createMethod('xxx', (url, data, options) => {
     data,
     ...options,
   });
-})
+});
 
 const requests = createRequests({
   save: '/path:xxx',
 });
 
 requests.save().then(...);
+```
+通过该方式也可以创建jsonp的请求，这里需要适用第三方包 [axios-jsonp](https://github.com/AdonisLau/axios-jsonp)。
+```js
+import jsonpAdapter from 'axios-jsonp';
+
+createMethod('jsonp', (url, data, options) => {
+  return axios({
+    url,
+    data,
+    ...options,
+    adapter: jsonpAdapter,
+  });
+});
 ```
 
 ### axiosConfig
