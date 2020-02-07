@@ -9,7 +9,7 @@ nuomi-request是基于 [axios](https://github.com/axios/axios) 封装的请求�
 
 ## API速查
 
-### crrateServices
+### crrateRequests
 
 ### createMethod
 
