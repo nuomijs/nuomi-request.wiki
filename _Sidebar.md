@@ -1,6 +1,7 @@
 * [介绍](#介绍)
 * [快速上手](#快速上手)
   * [安装](#安装)
+  * [使用](#使用)
 * [API速查](#API速查)
   * [createRequests](#createRequests)
   * [createMethod](#createMethod)
