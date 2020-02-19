@@ -118,6 +118,34 @@ createMethod('JSONP', (url, data, options) => {
 });
 ```
 
+### createMock
+```js
+createMock(mockData: object);
+```
+全局配置mock，优先级低于通过createServices方法配置的。
+```js
+if (process.env.NODE_ENV !== 'production') {
+  createMock({
+    getList: {
+      data: [{ id: '1' }, { id: '2' }],
+      message: 'ok',
+    },
+    save: ({ content }) => {
+      if (content) {
+        return {
+          data: {},
+          message: 'ok',
+        }
+      }
+      return {
+        data: {},
+        message: 'error',
+      }
+    },
+  });
+}
+```
+
 ### axiosConfig
 ```js
 axiosConfig(options: object);
