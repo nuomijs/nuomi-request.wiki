@@ -5,6 +5,7 @@
 * [API速查](#API速查)
   * [createServices](#createServices)
   * [createMethod](#createMethod)
+  * [createMock](#createMock)
   * [axiosConfig](#axiosConfig)
   * [axios](#axios)
 * [更新日志](/nuomijs/nuomi-request/blob/master/CHANGELOG.md)
