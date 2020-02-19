@@ -3,7 +3,7 @@
   * [安装](#安装)
   * [使用](#使用)
 * [API速查](#API速查)
-  * [createRequests](#createRequests)
+  * [createServices](#createServices)
   * [createMethod](#createMethod)
   * [axiosConfig](#axiosConfig)
   * [axios](#axios)
