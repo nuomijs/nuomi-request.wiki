@@ -132,6 +132,17 @@ axiosConfig({
 axios.defaults.baseURL = '/api';
 axios.defaults.headers = {'X-Requested-With': 'XMLHttpRequest'};
 ```
+除此之外新增了extension、cache、delay三个属性
+```js
+axiosConfig({
+  // 统一给请求地址添加后缀
+  extension: '.do',   /api => /api.do
+  // 设置为false时，给请求动态添加参数用于清除请求缓存  /api => /api?_=45678898765
+  cache: false,
+  // mock请求时用于控制请求时间，1000表示1秒响应数据，默认300ms
+  delay: 1000,
+});
+```
 
 ### axios
 具体参考 [axios](https://github.com/axios/axios) API
