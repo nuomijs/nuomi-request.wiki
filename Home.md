@@ -16,11 +16,11 @@ npm i --save nuomi-request
 ```
 ### 使用
 ```js
-import { createRequests } from 'nuomi-request';
+import { createServices } from 'nuomi-request';
 
-const requests = createRequests({
-  getList: '/path/getList:get',
-  save: '/path/save:post',
+const services = createServices({
+  getList: 'GET /path/getList',
+  save: 'POST /path/save',
 }, {
   getList: {
     data: [{ id: '1' }, { id: '2' }],
@@ -40,42 +40,40 @@ const requests = createRequests({
   },
 });
 
-requests.getList().then(({ data }) => {
+services.getList().then(({ data }) => {
   console.log(data.data); // [{ id: '1' }, { id: '2' }]
 });
 
-requests.save({ content: '' }).then(({ data }) => {
+services.save({ content: '' }).then(({ data }) => {
   console.log(data.message); // error
 });
 ```
 
 ## API速查
 
-### createRequests
+### createServices
 ```js
-createRequests(urls: object, mockData?: object);
+createServices(api: object, mockData?: object);
 ```
-urls参数是请求url以及别名的键值对，url末尾以“:方法名”结尾，get请求可以不用该结尾，默认包含“get、post、put、delete、postJSON”方法，post方法和postJSON方法的区别就是传给后台ContentType不同，post是application/x-www-form-urlencoded，postJSON是application/json。
+api参数是请求url以及别名的键值对，url以“大写方法名”开头，和请求地址之间空格隔开，默认包含“GET、POST、PUT、DELETE、HEAD、OPTIONS、PATCH”方法，请求地址可以包含动态参数，用“/:x”表示。
 ```js
-const requests = createRequests({
-  getList: '/path',
-  getList: '/path:get',
-  save: '/path:post',
-  delete: '/path:delete',
-  put: '/path:put',
-  submit: '/path:postJSON',
+const services = createServices({
+  getList: 'GET /path',
+  save: 'POST /path',
+  delete: 'DELETE /path',
+  submit: 'POST /path/:id',
 });
 ```
 返回值是一个对象，“对象.别名(data?: object, options?: object)”方法可以调用对应的请求，data参数就是需要传递给接口的参数，options参数是axios的配置项，方法返回promise。
 ```js
-requests.getList().then(...);
-requests.save({ name: 'xxx' }).then(...);
+services.getList().then(...);
+services.save({ name: 'xxx' }).then(...);
 ```
 mockData参数为可选的，是别名和mock对象的键值对，可以在开发环境本地模拟接口数据，生产环境该功能会被禁用，为了防止模拟数据被打包到代码里，最好用process.env.NODE_ENV判断，推荐 [mockjs](http://mockjs.com/) 来进行数据模拟。
 ```js
-createRequests({
+createServices({
   getList: '/path',
-  save: '/path:post',
+  save: 'POST /path',
 }, process.env.NODE_ENV !== 'production' ? {
   getList: Mock.mock({...})
   // 支持函数，data就是传递的参数，options是axios配置项，2个参数主要用于判断
@@ -89,9 +87,9 @@ createRequests({
 ```js
 createMethod(name: string, callback: Funtion);
 ```
-当默认5个方法不满足需求时，用于自定义方法配置，name参数是方法名，callback是一个回调，返回axios调用结果，当方法名重复时，浏览器控制台会有警告。
+当默认7个方法不满足需求时，用于自定义方法配置，name参数是方法名，callback是一个回调，返回axios调用结果，当方法名重复时，浏览器控制台会有警告。
 ```js
-createMethod('xxx', (url, data, options) => {
+createMethod('METHOD', (url, data, options) => {
   return axios({
     url,
     method: 'post',
@@ -100,17 +98,17 @@ createMethod('xxx', (url, data, options) => {
   });
 });
 
-const requests = createRequests({
-  save: '/path:xxx',
+const services = createRequests({
+  save: 'METHOD /path',
 });
 
-requests.save().then(...);
+services.save().then(...);
 ```
 通过该方式也可以创建jsonp的请求，这里需要适用第三方包 [axios-jsonp](https://github.com/AdonisLau/axios-jsonp)。
 ```js
 import jsonpAdapter from 'axios-jsonp';
 
-createMethod('jsonp', (url, data, options) => {
+createMethod('JSONP', (url, data, options) => {
   return axios({
     url,
     data,
