@@ -1,7 +1,7 @@
 **欢迎来到 nuomi-request wiki!**
 
 ## 介绍
-nuomi-request是基于 [axios](https://github.com/axios/axios) 封装的请求库，目的是为了方便接口的复用和维护，内置了mock功能可以在开发阶段进行模拟测试。
+`nuomi-request` 是基于 [axios](https://github.com/axios/axios) 封装的请求库，可以对接口进行集中式管理，方便接口的使用和维护，配合 `mock` 功能在开发阶段便于程序的测试。
 
 ## 快速上手
 
